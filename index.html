@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NBA 82胜小游戏球员评分榜，支持按姓名、年代和球队快速查询。"
+    />
+    <title>NBA 球员评分查询</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">NBA 82胜小游戏</p>
+          <h1>球员评分查询</h1>
+          <p class="hero-copy">
+            已整理图片中的 200 条球员记录。按姓名、年代或球队组合查询，快速找到对应球员与评分。
+          </p>
+        </div>
+        <div class="hero-stat" aria-label="数据总量">
+          <strong>200</strong>
+          <span>条评分记录</span>
+        </div>
+      </header>
+
+      <section class="search-panel" aria-label="球员筛选">
+        <div class="filter-grid">
+          <div class="filter-field filter-name">
+            <label for="player-search">球员姓名</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"
+                />
+              </svg>
+              <input
+                id="player-search"
+                type="search"
+                placeholder="例如：杜兰特"
+                autocomplete="off"
+                autofocus
+              />
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="era-search">年代</label>
+            <input
+              id="era-search"
+              class="filter-input"
+              type="search"
+              placeholder="2020s"
+              list="era-options"
+              autocomplete="off"
+            />
+            <datalist id="era-options">
+              <option value="1950s"></option>
+              <option value="1960s"></option>
+              <option value="1970s"></option>
+              <option value="1980s"></option>
+              <option value="1990s"></option>
+              <option value="2000s"></option>
+              <option value="2010s"></option>
+              <option value="2020s"></option>
+            </datalist>
+          </div>
+          <div class="filter-field">
+            <label for="team-search">球队</label>
+            <input
+              id="team-search"
+              class="filter-input"
+              type="search"
+              placeholder="湖人 / hr / LAL"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="search-actions">
+          <div id="suggestions" class="quick-search" aria-label="快速搜索"></div>
+          <button id="clear-search" class="clear-button" type="button" hidden>
+            清空全部
+          </button>
+        </div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">查询结果</p>
+            <h2 id="result-title">评分排行榜</h2>
+          </div>
+          <p id="result-count"></p>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <strong>没有找到匹配的球员</strong>
+          <span>请检查姓名、年代或球队名称，也可以减少一个筛选条件。</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>姓名</th>
+                <th>年代</th>
+                <th>球队</th>
+                <th class="score-column">评分</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        数据源：原图片中的 SORTED_PLAYERS.CSV。评分来自游戏公式，不代表真实历史地位。
+      </footer>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
